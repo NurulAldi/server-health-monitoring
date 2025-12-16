@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const metricsRoutes = require('./routes/metrics.routes');
+const serverRoutes = require('./routes/server.routes');
 
 /**
  * Express App Configuration
@@ -30,6 +31,7 @@ app.get('/', (req, res) => {
 
 // API Routes
 app.use('/api/metrics', metricsRoutes);
+app.use('/api/servers', serverRoutes);
 
 // 404 handler
 app.use((req, res) => {

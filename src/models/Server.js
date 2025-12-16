@@ -26,6 +26,11 @@ const serverSchema = new mongoose.Schema(
       enum: ['online', 'offline', 'warning', 'critical'],
       default: 'online',
     },
+    mode: {
+      type: String,
+      enum: ['AUTO', 'MANUAL'],
+      default: 'AUTO',
+    },
   },
   {
     timestamps: true, // Otomatis menambahkan createdAt dan updatedAt

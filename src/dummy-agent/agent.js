@@ -3,10 +3,12 @@ const axios = require('axios');
 /**
  * Dummy Agent untuk simulasi server monitoring
  * Mengirim data health metrics ke SHMS API setiap 5 detik
+ * HANYA mengirim data jika server dalam mode AUTO
  */
 
 // Konfigurasi
 const API_URL = 'http://localhost:3000/api/metrics';
+const SERVER_API_URL = 'http://localhost:3000/api/servers';
 const INTERVAL = 5000; // 5 detik
 const SERVER_ID = ''; // Akan diisi setelah server dibuat
 
@@ -115,10 +117,20 @@ function generateDisk() {
 }
 
 /**
- * Kirim data metrics ke API
+ * Kirim data metrics ke API (hanya jika server dalam mode AUTO)
  */
 async function sendMetrics(serverId) {
   try {
+    // Check server mode terlebih dahulu
+    const serverResponse = await axios.get(`${SERVER_API_URL}/${serverId}`);
+    const server = serverResponse.data.data;
+
+    // Skip jika server dalam mode MANUAL
+    if (server.mode === 'MANUAL') {
+      console.log('⏸️  Server in MANUAL mode - skipping auto metrics');
+      return;
+    }
+
     const metrics = {
       serverId: serverId,
       cpu: generateCPU(),
@@ -130,7 +142,7 @@ async function sendMetrics(serverId) {
 
     // Display metrics
     const timestamp = new Date().toLocaleTimeString('id-ID');
-    console.log(`[${timestamp}] 📊 Metrics sent:`);
+    console.log(`[${timestamp}] 📊 Metrics sent (AUTO mode):`);
     console.log(`  CPU:  ${metrics.cpu.toString().padStart(5)}% ${metrics.cpu > 80 ? '🔴' : metrics.cpu > 60 ? '🟡' : '🟢'}`);
     console.log(`  RAM:  ${metrics.ram.toString().padStart(5)}% ${metrics.ram > 85 ? '🔴' : metrics.ram > 70 ? '🟡' : '🟢'}`);
     console.log(`  Disk: ${metrics.disk.toString().padStart(5)}% ${metrics.disk < 10 ? '🔴' : metrics.disk < 20 ? '🟡' : '🟢'}`);

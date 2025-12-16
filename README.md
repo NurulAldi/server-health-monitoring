@@ -37,8 +37,19 @@ SHMS adalah sistem backend untuk memonitor kesehatan server secara real-time. Si
  │    ├── Server.js             # Server schema
  │    ├── Metric.js             # Metric schema
  │    └── Alert.js              # Alert schema
- └── dummy-agent/
-      └── agent.js              # Dummy agent untuk simulasi
+ ├── dummy-agent/
+ │    └── agent.js              # Dummy agent untuk simulasi
+ └── scripts/
+      └── create-sample-server.js # Setup helper
+
+/frontend
+ ├── src/
+ │    ├── components/           # React components
+ │    ├── pages/                # Dashboard page
+ │    ├── services/             # Socket.io & API services
+ │    └── App.jsx               # Main app
+ ├── package.json
+ └── vite.config.js
 ```
 
 ## 🚀 Instalasi
@@ -174,6 +185,20 @@ npm run agent
 ```
 
 Agent akan mulai mengirim data metrics setiap 5 detik.
+
+### 3. Start Frontend Dashboard (NEW!)
+
+Di terminal terpisah:
+
+```bash
+cd frontend
+npm install  # Hanya sekali untuk install dependencies
+npm run dev
+```
+
+Dashboard akan berjalan di `http://localhost:5173`
+
+Buka browser dan akses `http://localhost:5173` untuk melihat real-time monitoring dashboard!
 
 ## 📡 API Endpoints
 

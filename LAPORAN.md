@@ -9,17 +9,27 @@
 
 ## 1. RINGKASAN PROYEK
 
-Server Health Monitoring System (SHMS) adalah aplikasi backend yang dirancang untuk memonitor kesehatan server secara real-time. Sistem ini mengimplementasikan berbagai teknologi jaringan seperti REST API, Socket Programming (Socket.io), dan Email Protocol (SMTP/Nodemailer).
+Server Health Monitoring System (SHMS) adalah aplikasi full-stack yang dirancang untuk memonitor kesehatan server secara real-time. Sistem ini mengimplementasikan berbagai teknologi jaringan seperti REST API, Socket Programming (Socket.io), dan Email Protocol (SMTP/Nodemailer), dengan tambahan frontend dashboard yang modern dan profesional untuk visualisasi data.
 
 **Tujuan Utama:**
 - Memonitor metrik kesehatan server (CPU, RAM, Disk)
 - Memberikan notifikasi real-time via WebSocket
 - Mengirim email alert ketika threshold terlampaui
 - Menyimpan histori metrics untuk analisis
+- Menampilkan dashboard visual yang mudah dipahami
+
+**Komponen Sistem:**
+1. **Backend API** - Node.js + Express + Socket.io
+2. **Database** - MongoDB + Mongoose
+3. **Email Service** - Nodemailer (SMTP)
+4. **Dummy Agent** - Simulasi server monitoring
+5. **Frontend Dashboard** - React + Tailwind CSS + Recharts *(NEW!)*
 
 ---
 
 ## 2. TEKNOLOGI YANG DIGUNAKAN
+
+### Backend Stack
 
 Sesuai spesifikasi, project ini menggunakan:
 
@@ -31,6 +41,18 @@ Sesuai spesifikasi, project ini menggunakan:
 | **Socket.io** | Real-time communication | ✅ WebSocket events |
 | **Nodemailer** | Email service | ✅ SMTP protocol |
 | **JavaScript** | Programming language | ✅ Tanpa TypeScript |
+
+### Frontend Stack *(NEW!)*
+
+| Teknologi | Fungsi | Implementasi |
+|-----------|---------|--------------|
+| **React 18** | UI Framework | ✅ Functional components + Hooks |
+| **Vite** | Build tool | ✅ Fast HMR, modern bundler |
+| **Tailwind CSS** | Styling | ✅ Utility-first, dark mode |
+| **Recharts** | Data visualization | ✅ Real-time line charts |
+| **Socket.io Client** | Real-time updates | ✅ WebSocket integration |
+| **Lucide React** | Icons | ✅ Modern icon library |
+| **Axios** | HTTP client | ✅ API calls |
 
 ---
 
@@ -252,22 +274,31 @@ Disk < 10%  → Alert
 
 ### Setup (Sekali Saja)
 ```bash
+# Backend
 npm install
 npm run setup
 # Edit .env dengan email config
 # Edit agent.js dengan SERVER_ID
+
+# Frontend
+cd frontend
+npm install
 ```
 
-### Running
+### Running (3 Terminal)
 ```bash
-# Terminal 1: SHMS Server
+# Terminal 1: SHMS Backend Server
 npm start
 
 # Terminal 2: Dummy Agent
 npm run agent
 
-# Browser: test-socket.html
-# Buka di browser untuk real-time monitoring
+# Terminal 3: Frontend Dashboard
+cd frontend
+npm run dev
+
+# Browser: http://localhost:5173
+# Buka untuk melihat real-time dashboard
 ```
 
 ---
@@ -320,6 +351,7 @@ Ready to receive metrics from agents...
 
 Beberapa fitur tambahan yang meningkatkan kualitas project:
 
+### Backend Innovations:
 1. **Statistics Endpoint** - Aggregate avg/min/max metrics
 2. **Server Status Auto-Update** - Status berubah based on alerts
 3. **Room-based Socket Subscriptions** - Client bisa subscribe server tertentu
@@ -327,6 +359,18 @@ Beberapa fitur tambahan yang meningkatkan kualitas project:
 5. **Visual Test Page** - test-socket.html dengan UI bagus
 6. **Comprehensive Documentation** - 3 dokumen terpisah
 7. **Realistic Agent Simulation** - Data tidak random brutal
+
+### Frontend Innovations *(NEW!)*:
+1. **Real-time Dashboard** - Modern, professional monitoring UI
+2. **Dark Mode Design** - Eye-friendly untuk ops team
+3. **Interactive Charts** - Recharts dengan smooth animations
+4. **Alert Monitor Panel** - Urgent notification system dengan pulse effect
+5. **Toast Notifications** - Non-intrusive real-time alerts
+6. **Loading Skeletons** - Professional loading states
+7. **Responsive Design** - Mobile, tablet, desktop optimized
+8. **Color-coded Metrics** - Visual threshold indicators
+9. **Auto-scroll Alerts** - Latest alerts always visible
+10. **Connection Indicator** - Real-time WebSocket status
 
 ---
 
@@ -365,20 +409,69 @@ Project ini ready untuk demo dan menunjukkan implementasi praktis dari konsep-ko
 
 | File | Keterangan |
 |------|------------|
-| README.md | Dokumentasi lengkap |
+| README.md | Dokumentasi lengkap backend |
+| PANDUAN_FULLSTACK.md | **Panduan menjalankan full stack (BACA INI!)** |
 | QUICKSTART.md | Panduan setup cepat |
 | API_DOCUMENTATION.md | API reference lengkap |
-| test-socket.html | Testing Socket.io real-time |
+| CARA_MENJALANKAN.md | Step-by-step setup |
+| frontend/README.md | Dokumentasi frontend dashboard |
+| test-socket.html | Testing Socket.io (legacy) |
 | .env.example | Template konfigurasi |
 | package.json | Dependencies & scripts |
 
 ---
 
+## 14. FRONTEND DASHBOARD FEATURES *(NEW!)*
+
+### Visual Design
+- **Dark Mode Theme** - Professional monitoring interface
+- **Color-coded Status** - Green (Online), Yellow (Warning), Red (Critical)
+- **Glassmorphism Effects** - Modern card design dengan backdrop blur
+- **Smooth Animations** - Pulse effects, slide-in, transitions
+- **Responsive Grid** - 1-3 columns based on screen size
+
+### Real-time Features
+- **Server Cards** - Live metrics update tanpa refresh
+- **Line Charts** - CPU, RAM, Disk visualization dengan Recharts
+- **Alert Panel** - Real-time alert notifications dengan auto-scroll
+- **Toast Notifications** - Non-intrusive alerts untuk events
+- **Connection Status** - Live indicator dengan pulse animation
+
+### User Experience
+- **Click to Select** - Click server card untuk lihat charts
+- **Hover Effects** - Interactive hover states
+- **Loading States** - Skeleton loaders saat initial load
+- **Auto-scroll** - Alert panel auto-scroll ke latest alert
+- **Relative Time** - Alert timestamps dalam format "5s ago"
+
+### Technical Implementation
+```javascript
+// Socket.io real-time integration
+socket.on('server:update', (data) => {
+  updateMetrics(data);
+  updateCharts(data);
+});
+
+socket.on('server:alert', (data) => {
+  showAlert(data);
+  showToast(data);
+});
+```
+
+---
+
 **Catatan untuk Dosen:**
 
-Project ini fokus pada backend architecture dan network programming, bukan UI. Semua requirement teknis terpenuhi dengan implementasi yang proper dan professional.
+Project ini adalah **full-stack application** dengan:
+- ✅ Backend yang robust dan well-architected
+- ✅ Real-time communication via Socket.io  
+- ✅ Professional frontend dashboard untuk visualisasi
+- ✅ Modern tech stack (React + Tailwind + Vite)
+- ✅ Production-ready code quality
 
-File test-socket.html disediakan hanya untuk memudahkan verifikasi Socket.io, bukan sebagai bagian utama project.
+File **PANDUAN_FULLSTACK.md** berisi instruksi lengkap untuk menjalankan dan demo sistem secara keseluruhan.
+
+Dashboard frontend menunjukkan bahwa ini bukan sekadar REST API backend, tapi sistem monitoring yang **lengkap dan siap pakai**.
 
 ---
 
